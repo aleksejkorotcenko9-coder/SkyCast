@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SkyCast – прогноз погоды</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header class="header">
+    <div class="brand">
+        <div class="brand-icon"><i class="fas fa-cloud-sun-rain"></i></div>
+        <span class="brand-name">SkyCast</span>
+    </div>
+    <div class="search-container">
+        <div class="search-box">
+            <i class="fas fa-magnifying-glass search-ico"></i>
+            <input type="text" id="cityInput" placeholder="Поиск города..." autocomplete="off" />
+            <button class="btn-geo" id="geoBtn"><i class="fas fa-location-crosshairs"></i></button>
+            <button class="btn-search" id="getWeatherBtn">Найти</button>
+        </div>
+        <ul id="suggestions" class="suggestions"></ul>
+    </div>
+</header>
+
+<!-- Блок 1: Текущая погода -->
+<section class="fullscreen-block" id="blockWeather">
+    <div id="weatherEffects" class="weather-effects"></div>
+    <div id="currentWeather" class="weather-content"></div>
+</section>
+
+<!-- Блок 2: Прогноз + График (две колонки) -->
+<section class="fullscreen-block" id="blockForecastChart">
+    <div class="forecast-chart-grid">
+        <!-- Левая колонка: прогноз -->
+        <div class="forecast-column">
+            <div class="forecast-tabs">
+                <button class="forecast-tab active" data-forecast="hourly"><i class="fas fa-clock"></i> Почасовой</button>
+                <button class="forecast-tab" data-forecast="week"><i class="fas fa-calendar-week"></i> 7 дней</button>
+                <button class="forecast-tab" data-forecast="month"><i class="fas fa-calendar"></i> 16 дней</button>
+            </div>
+            <div class="forecast-content" id="forecastContent">
+                <div class="placeholder-small">Загрузите город</div>
+            </div>
+        </div>
+        <!-- Правая колонка: график -->
+        <div class="chart-column">
+            <div class="chart-container">
+                <canvas id="wChart"></canvas>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    Данные от <a href="https://open-meteo.com/" target="_blank">Open-Meteo</a>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
